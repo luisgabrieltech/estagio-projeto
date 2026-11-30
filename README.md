@@ -2,6 +2,8 @@
 
 Avalia é uma aplicação web para criar avaliações, coletar respostas e analisar resultados. Você pode definir o público de cada formulário, criar perguntas condicionais, exportar respostas em CSV e emitir certificados de participação com um código de verificação pública.
 
+[Abrir a prévia estática do Avalia](https://luisgabrieltech.github.io/estagio-projeto/).
+
 ## Rodar localmente
 
 Você precisa de Node.js 22.12 ou superior com npm, Docker com Compose v2 e OpenSSL. O Compose inicia o PostgreSQL 16. A aplicação Next.js roda no host.

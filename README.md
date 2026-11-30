@@ -78,3 +78,9 @@ npm run build
 ```
 
 A suíte cobre regras de domínio, autorização, perguntas condicionais e contratos de API. Parte dos testes usa repositórios simulados e MSW. A validação com PostgreSQL em execução é um passo separado.
+
+## CI/CD
+
+O [workflow do GitHub Actions](.github/workflows/ci-cd.yml) roda em pull requests, na `main` e sob demanda. Ele instala as dependências pelo lockfile, roda o Vitest, migra e popula um PostgreSQL descartável, constrói a imagem Docker e valida login, avaliação, CSV e PDF por HTTP.
+
+Uma tag como `v0.1.1` publica a imagem `ghcr.io/luisgabrieltech/estagio-projeto:v0.1.1` após a validação. A visibilidade da imagem é configurada no GitHub Packages. Para executar a imagem, forneça `DATABASE_URL`, `NEXTAUTH_SECRET` e `NEXTAUTH_URL` no ambiente e aplique as migrações a partir da versão correspondente do código. A pipeline entrega a imagem ao registro.
